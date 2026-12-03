@@ -7,93 +7,95 @@ export interface CourseLink {
   href: string;
 }
 
+/** One unit of a course (a quiz topic or a review), with its practice and study links. */
+export interface CourseUnit {
+  name: string;
+  links: CourseLink[];
+}
+
 export interface Course {
   id: string;
   title: string;
-  /** What the course's material on this site covers. */
+  /** A short line on what the course covers here. */
   subject: string;
   blurb: string;
   /** Quiz topic ids from src/data/topics. */
   topics?: string[];
-  /** The main thing to do, then the rest. */
-  links: CourseLink[];
+  /** The main thing to do. */
+  primary: CourseLink;
+  /** Everything else, grouped by unit. */
+  units?: CourseUnit[];
   /** A library leaf photo key for the card, for courses without quiz photos. */
   photo?: string;
 }
+
+const quiz = (name: string, id: string, extra: CourseLink[] = []): CourseUnit => ({
+  name,
+  links: [{ label: 'Practise', href: `/quizzes/${id}` }, ...extra, { label: 'Guide', href: `/quizzes/${id}/study` }],
+});
 
 export const COURSES: Course[] = [
   {
     id: 'dendrology',
     title: 'Dendrology',
-    subject: 'Tree ID by leaf, twig & conifer ID',
-    blurb: 'The Ontario tree ID list: leaf features, look-alikes and an adaptive photo quiz, plus a key for a leaf in hand, conifer ID by needles and cones, and winter twig ID.',
+    subject: 'Tree, conifer & twig ID',
+    blurb: 'The Ontario tree list by leaf, needle, cone and winter twig, with a key for a leaf in hand.',
     topics: ['conifers', 'twigs'],
-    links: [
-      { label: 'Practise leaf ID', href: '/quiz' },
-      { label: 'Field guide', href: '/learn' },
-      { label: 'Leaf key', href: '/learn/key' },
-      { label: 'Practise conifer ID', href: '/quizzes/conifers' },
-      { label: 'Conifer study guide', href: '/quizzes/conifers/study' },
-      { label: 'Practise twig ID', href: '/quizzes/twigs' },
-      { label: 'Twig study guide', href: '/quizzes/twigs/study' },
+    primary: { label: 'Practise leaf ID', href: '/quiz' },
+    units: [
+      { name: 'Leaf ID', links: [{ label: 'Practise', href: '/quiz' }, { label: 'Field guide', href: '/learn' }, { label: 'Key', href: '/learn/key' }] },
+      quiz('Conifers', 'conifers'),
+      quiz('Twigs', 'twigs'),
     ],
   },
   {
     id: 'forest-health',
     title: 'Forest Health',
-    subject: 'Final & midterm reviews, hardwood & conifer defects, cavity trees',
-    blurb: 'Name the hardwood or conifer defect from a photo and rate it (minor, moderate or major; AGS or UGS), identify cavity trees, plus a midterm review (fungi, other defects, tree marking, cavity and mast trees) and a final test review (conifer defects, blister rust, tree vigour, insects, pest control, invasives).',
+    subject: 'Defects, pests & test reviews',
+    blurb: 'Identify and rate hardwood and conifer defects (AGS / UGS), plus the midterm and final test reviews.',
     topics: ['defects', 'conifer-defects'],
-    links: [
-      { label: 'Final test review', href: '/courses/forest-health/final' },
-      { label: 'Midterm review', href: '/courses/forest-health' },
-      { label: 'Identify & rate defects', href: '/quizzes/defects' },
-      { label: 'Rate only', href: '/quizzes/defects/grade' },
-      { label: 'Defect guide', href: '/quizzes/defects/study' },
-      { label: 'Conifer defects & cavity trees', href: '/quizzes/conifer-defects' },
-      { label: 'Rate conifer defects only', href: '/quizzes/conifer-defects/grade' },
-      { label: 'Conifer defect guide', href: '/quizzes/conifer-defects/study' },
+    primary: { label: 'Final test review', href: '/courses/forest-health/final' },
+    units: [
+      { name: 'Test reviews', links: [{ label: 'Final', href: '/courses/forest-health/final' }, { label: 'Midterm', href: '/courses/forest-health' }] },
+      quiz('Hardwood defects', 'defects', [{ label: 'Rate only', href: '/quizzes/defects/grade' }]),
+      quiz('Conifer defects & cavities', 'conifer-defects', [{ label: 'Rate only', href: '/quizzes/conifer-defects/grade' }]),
+    ],
+  },
+  {
+    id: 'wildlife',
+    title: 'Wildlife',
+    subject: 'Fish, birds, herps & review',
+    blurb: 'Ontario fish, water birds, reptiles and amphibians and forest raptors by photo, plus the midterm review.',
+    topics: ['fish', 'waterbirds', 'herps', 'raptors'],
+    primary: { label: 'Midterm review', href: '/courses/wildlife' },
+    units: [
+      { name: 'Midterm review', links: [{ label: 'Open', href: '/courses/wildlife' }] },
+      quiz('Fish', 'fish'),
+      quiz('Water birds', 'waterbirds', [{ label: 'Duck pairs', href: '/quizzes/waterbirds/pairs' }]),
+      quiz('Reptiles & amphibians', 'herps'),
+      quiz('Raptors', 'raptors'),
     ],
   },
   {
     id: 'forest-environment',
     title: 'Forest Environment',
     subject: 'Midterm review',
-    blurb: 'Pacing and chaining, maps and UTM, compassing, DBH and Suunto heights, tools, tree aging and prisms: flashcards, a practice test and math drills.',
-    links: [{ label: 'Open the study guide', href: '/courses/forest-environment' }],
+    blurb: 'Pacing, maps and UTM, compassing, DBH and heights, tree aging and prisms, with math drills.',
+    primary: { label: 'Open the study guide', href: '/courses/forest-environment' },
   },
   {
     id: 'ecology',
     title: 'Ecology',
     subject: 'Midterm review',
-    blurb: 'Forest regions, shade tolerance and silviculture, tree physiology, reproduction and succession: flashcards, a practice test and drills.',
-    links: [{ label: 'Open the study guide', href: '/courses/ecology' }],
+    blurb: 'Forest regions, shade tolerance, tree physiology, reproduction and succession.',
+    primary: { label: 'Open the study guide', href: '/courses/ecology' },
     photo: 'lib:Pt/1.jpg',
-  },
-  {
-    id: 'wildlife',
-    title: 'Wildlife',
-    subject: 'Midterm review, fish, water birds, reptiles & amphibians, raptors',
-    blurb: 'Ontario fish from the fish ID practice quiz, water birds (ducks as drake and hen, herons, cranes and shorebirds), the turtles, snakes, salamanders and frogs from the amphibians and reptiles lecture, and forest raptors perched and in flight.',
-    topics: ['fish', 'waterbirds', 'herps', 'raptors'],
-    links: [
-      { label: 'Midterm review', href: '/courses/wildlife' },
-      { label: 'Practise fish ID', href: '/quizzes/fish' },
-      { label: 'Fish study guide', href: '/quizzes/fish/study' },
-      { label: 'Practise water bird ID', href: '/quizzes/waterbirds' },
-      { label: 'Male & female ducks', href: '/quizzes/waterbirds/pairs' },
-      { label: 'Water bird study guide', href: '/quizzes/waterbirds/study' },
-      { label: 'Practise reptile & amphibian ID', href: '/quizzes/herps' },
-      { label: 'Reptile & amphibian study guide', href: '/quizzes/herps/study' },
-      { label: 'Practise raptor ID', href: '/quizzes/raptors' },
-      { label: 'Raptor study guide', href: '/quizzes/raptors/study' },
-    ],
   },
   {
     id: 'remote-sensing',
     title: 'Remote Sensing',
     subject: 'Midterm review',
-    blurb: 'Every midterm review question as flashcards, plus scale problems, UTM zones, GIS sorting and a practice test.',
-    links: [{ label: 'Open the study guide', href: '/courses/remote-sensing' }],
+    blurb: 'Every review question as flashcards, plus scale problems, UTM zones and GIS sorting.',
+    primary: { label: 'Open the study guide', href: '/courses/remote-sensing' },
   },
 ];

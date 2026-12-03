@@ -24,7 +24,8 @@ export async function courseCards(userId?: string): Promise<CourseCardData[]> {
   // A quiz topic no course lists still gets a card, so nothing goes missing.
   const extra: Course[] = topics.filter((t) => !known.has(t.id)).map((t) => ({
     id: t.id, title: t.title, subject: t.short, blurb: t.blurb, topics: [t.id],
-    links: [{ label: 'Practise', href: `/quizzes/${t.id}` }, { label: 'Study guide', href: `/quizzes/${t.id}/study` }],
+    primary: { label: 'Practise', href: `/quizzes/${t.id}` },
+    units: [{ name: t.title, links: [{ label: 'Practise', href: `/quizzes/${t.id}` }, { label: 'Guide', href: `/quizzes/${t.id}/study` }] }],
   }));
 
   return [...COURSES, ...extra].map((c) => {

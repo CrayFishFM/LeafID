@@ -17,10 +17,10 @@ const HERO = [
 ];
 
 const STEPS = [
-  { title: 'Pick a course', body: 'Dendrology, Forest Health, Wildlife or Remote Sensing. Each one is built from the course material.' },
-  { title: 'Study the guide', body: 'Field guides, defect tables, flashcards and worked examples — the things you need to know for the test.' },
-  { title: 'Practise until it sticks', body: 'Quizzes put what you miss in front of you more often, and every answer explains why.' },
-  { title: 'See what to work on', body: 'Progress shows your accuracy, your most common mix-ups and what to study next.' },
+  { title: 'Pick a course', body: 'Each one is built from the course material.' },
+  { title: 'Study the guide', body: 'Field guides, flashcards and worked examples.' },
+  { title: 'Practise', body: 'What you miss comes back more often, and every answer explains why.' },
+  { title: 'Check your progress', body: 'See your accuracy, mix-ups and what to study next.' },
 ];
 
 export default async function Home(props: PageProps<'/'>) {
@@ -43,8 +43,8 @@ export default async function Home(props: PageProps<'/'>) {
           <p className="eyebrow">Study tools for forestry students</p>
           <h1>Your field kit for forestry school.</h1>
           <p className="lead">
-            Tree ID, hardwood defects and AGS/UGS grading, fish ID and remote sensing review, all in one place. The
-            quizzes adapt to what you get wrong and explain every answer.
+            Photo quizzes, flashcards and practice tests for your courses, all in one place. The quizzes adapt to
+            what you get wrong.
           </p>
           <div className="row">
             <Link href="/courses" className="btn btn-primary">Browse courses</Link>
@@ -87,70 +87,37 @@ export default async function Home(props: PageProps<'/'>) {
         </div>
       </section>
 
-      <section className="stack">
-        <div>
-          <p className="eyebrow">How it works</p>
-          <h2>From the lecture notes to knowing it cold</h2>
-        </div>
-        <ol className="steps">
-          {STEPS.map((step) => (
-            <li key={step.title} className="card">
-              <h3>{step.title}</h3>
-              <p className="muted small" style={{ margin: 0 }}>{step.body}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="small muted" style={{ margin: 0 }}>
-          <strong>Community photos:</strong> anyone can <Link href="/community">upload a leaf photo</Link> with their best
-          guess. Other people identify it without seeing that guess. The photo is verified {verificationRule()}, then joins
-          everyone&apos;s tree ID questions.
-        </p>
-      </section>
-
-      <section className="stack">
-        <div>
-          <p className="eyebrow">Guest or account?</p>
-          <h2>No account needed — but an account keeps it</h2>
-          <p className="muted" style={{ margin: 0 }}>
-            You can use everything straight away. An account just makes your progress permanent and lets you use it
-            anywhere.
+      <section className="home-info">
+        <div className="card stack">
+          <p className="eyebrow" style={{ margin: 0 }}>How it works</p>
+          <ol className="steps-compact">
+            {STEPS.map((step) => (
+              <li key={step.title}><strong>{step.title}.</strong> <span className="muted">{step.body}</span></li>
+            ))}
+          </ol>
+          <p className="small muted" style={{ margin: 0 }}>
+            Anyone can <Link href="/community">upload a leaf photo</Link>; once verified {verificationRule()}, it joins
+            everyone&apos;s tree ID questions.
           </p>
         </div>
-        <div className="table-wrap card" style={{ padding: 0 }}>
-          <table className="table compare">
-            <thead>
-              <tr><th scope="col"><span className="sr-only">Feature</span></th><th scope="col">As a guest</th><th scope="col">With an account</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Study guides &amp; quizzes</th><td>Everything</td><td>Everything</td></tr>
-              <tr><th scope="row">Progress &amp; suggestions</th><td>Saved in this browser only</td><td>Saved to your account, on every device</td></tr>
-              <tr><th scope="row">Upload &amp; vote on photos</th><td>Yes, shown as &ldquo;Guest&rdquo;</td><td>Yes, shown with your name</td></tr>
-              <tr>
-                <th scope="row">How long it lasts</th>
-                <td>30 days after your last visit — clearing your browser data ends it sooner</td>
-                <td>Until you delete it</td>
-              </tr>
-              <tr>
-                <th scope="row">Signing in</th>
-                <td>Nothing to sign in to</td>
-                <td>Email and password{discordEnabled ? ', or Discord' : ''}</td>
-              </tr>
-            </tbody>
-          </table>
+        <div className="card stack">
+          <p className="eyebrow" style={{ margin: 0 }}>Guest or account?</p>
+          {session && !session.user.isAnonymous ? (
+            <p style={{ margin: 0 }}>You&apos;re signed in as <strong>{session.user.name}</strong>. Your progress is saved to your account on every device.</p>
+          ) : (
+            <>
+              <p style={{ margin: 0 }}>
+                Everything works without an account. As a guest, progress is saved in this browser for 30 days after
+                your last visit. An account keeps it for good, on every device
+                {discordEnabled ? ' (email and password, or Discord)' : ''}, and anything you did as a guest moves over.
+              </p>
+              <div className="row">
+                <Link href="/sign-up" className="btn btn-primary btn-sm">Create a free account</Link>
+                <Link href="/sign-in" className="btn btn-sm">Sign in</Link>
+              </div>
+            </>
+          )}
         </div>
-        <p className="small muted" style={{ margin: 0 }}>
-          Started as a guest? When you create an account or sign in, everything you&apos;ve done so far — progress,
-          uploads and votes — moves over automatically.
-        </p>
-        {session && !session.user.isAnonymous ? (
-          <p className="small" style={{ margin: 0 }}>You&apos;re signed in as <strong>{session.user.name}</strong> — your progress is saved to your account.</p>
-        ) : (
-          <div className="row">
-            <Link href="/sign-up" className="btn btn-primary">Create a free account</Link>
-            <Link href="/sign-in" className="btn">Sign in</Link>
-            {!session && <Link href="/courses" className="btn btn-ghost">Or just start studying →</Link>}
-          </div>
-        )}
       </section>
     </div>
   );

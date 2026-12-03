@@ -26,25 +26,35 @@ function AerialArt() {
 }
 
 export function CourseCard({ course }: { course: CourseCardData }) {
-  const [main, ...rest] = course.links;
+  const { primary, units = [] } = course;
+  const pct = course.stats ? Math.round((course.stats.correct / course.stats.total) * 100) : null;
   return (
-    <article className="card stack course-card">
-      <Link href={main.href} className="photo photo-contain" tabIndex={-1} aria-hidden>
+    <article className="card course-card">
+      <Link href={primary.href} className="photo photo-contain" tabIndex={-1} aria-hidden>
         {course.cover ? <img src={course.cover} alt="" loading="lazy" /> : <AerialArt />}
       </Link>
-      <div>
-        <p className="eyebrow" style={{ margin: 0 }}>{course.title}</p>
-        <h2 style={{ margin: 0 }}>{course.subject}</h2>
-        <p className="small muted" style={{ margin: '0.25rem 0 0' }}>{course.blurb}</p>
-        {course.stats && (
-          <p className="small" style={{ margin: '0.35rem 0 0' }}>
-            You&apos;ve answered {course.stats.total} · {Math.round((course.stats.correct / course.stats.total) * 100)}% correct
-          </p>
+      <div className="course-body">
+        <div className="course-head">
+          <div>
+            <h2>{course.title}</h2>
+            <p className="course-subject">{course.subject}</p>
+          </div>
+          {pct !== null && <span className="chip" title={`${course.stats!.total} answered`}>{pct}%</span>}
+        </div>
+        <p className="small muted" style={{ margin: 0 }}>{course.blurb}</p>
+        {units.length > 0 && (
+          <ul className="course-units">
+            {units.map((u) => (
+              <li key={u.name}>
+                <span>{u.name}</span>
+                <span className="course-unit-links">
+                  {u.links.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
+                </span>
+              </li>
+            ))}
+          </ul>
         )}
-      </div>
-      <div className="row" style={{ marginTop: 'auto' }}>
-        <Link href={main.href} className="btn btn-primary">{main.label}</Link>
-        {rest.map((l) => <Link key={l.href} href={l.href} className="btn btn-sm">{l.label}</Link>)}
+        <Link href={primary.href} className="btn btn-primary course-cta">{primary.label} →</Link>
       </div>
     </article>
   );

@@ -261,7 +261,7 @@ export default async function ProgressPage(props: PageProps<'/progress'>) {
                     {guide && <StudySummary guide={guide} />}
                     <div className="row" style={{ marginTop: 'auto' }}>
                       <Link href={`/progress?course=${c.id}`} className="btn btn-sm">Details</Link>
-                      <Link href={c.links[0].href} className="btn btn-sm btn-ghost">{c.links[0].label} →</Link>
+                      <Link href={c.primary.href} className="btn btn-sm btn-ghost">{c.primary.label} →</Link>
                     </div>
                   </article>
                 );

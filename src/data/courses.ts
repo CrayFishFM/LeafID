@@ -41,10 +41,11 @@ export const COURSES: Course[] = [
   {
     id: 'forest-health',
     title: 'Forest Health',
-    subject: 'Midterm review, hardwood & conifer defects, cavity trees',
-    blurb: 'Name the hardwood or conifer defect from a photo and rate it (minor, moderate or major; AGS or UGS), identify cavity trees, plus a midterm review: fungi, other defects, tree marking, cavity and mast trees.',
+    subject: 'Final & midterm reviews, hardwood & conifer defects, cavity trees',
+    blurb: 'Name the hardwood or conifer defect from a photo and rate it (minor, moderate or major; AGS or UGS), identify cavity trees, plus a midterm review (fungi, other defects, tree marking, cavity and mast trees) and a final test review (conifer defects, blister rust, tree vigour, insects, pest control, invasives).',
     topics: ['defects', 'conifer-defects'],
     links: [
+      { label: 'Final test review', href: '/courses/forest-health/final' },
       { label: 'Midterm review', href: '/courses/forest-health' },
       { label: 'Identify & rate defects', href: '/quizzes/defects' },
       { label: 'Rate only', href: '/quizzes/defects/grade' },

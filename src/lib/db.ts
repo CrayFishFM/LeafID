@@ -124,6 +124,8 @@ export async function ensureSchema() {
     ) ${opts}`);
   // Pl@ntNet confidence (0–1) when a photo was auto-approved because it agreed with the uploader.
   await addColumn('submission', 'auto_score', 'FLOAT NULL');
+  // When an admin rejected the photo; it is deleted for good two days later.
+  await addColumn('submission', 'rejected_at', 'BIGINT NULL');
   await pool.query(`
     CREATE TABLE IF NOT EXISTS vote (
       submission_id CHAR(36) NOT NULL,

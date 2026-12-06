@@ -17,7 +17,7 @@ export default async function AdminReports() {
         <p className="small muted" style={{ margin: 0 }}>
           <strong>Pull down</strong> removes a photo from the quiz, field guide and community. Built-in photos can be
           restored below; community uploads are marked removed (find them under{' '}
-          <Link href="/admin/photos?status=rejected">Photos → Removed</Link>). <strong>Dismiss</strong> keeps the photo up.
+          <Link href="/admin/photos?status=rejected">Photos → Removed</Link>) and deleted for good 2 days later. <strong>Dismiss</strong> keeps the photo up.
         </p>
         {reported.length === 0 ? (
           <div className="card empty">No open reports.</div>

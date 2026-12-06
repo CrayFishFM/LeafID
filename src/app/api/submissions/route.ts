@@ -1,11 +1,15 @@
 import { getSession } from '@/lib/auth';
-import { createSubmission, MAX_UPLOAD_BYTES } from '@/lib/community';
+import { createSubmission, MAX_UPLOAD_BYTES, uploadLimitReached } from '@/lib/community';
 import { getLeaf } from '@/lib/leaf';
 import { autoApproveScore } from '@/lib/plantnet';
 
 export async function POST(req: Request) {
   const session = await getSession();
   if (!session) return Response.json({ error: 'Please sign in first' }, { status: 401 });
+  // Guests are free to create, so uploads need a real (email-verified) account.
+  if (session.user.isAnonymous) return Response.json({ error: 'Create a free account to upload photos' }, { status: 403 });
+  const limited = await uploadLimitReached(session.user.id);
+  if (limited) return Response.json({ error: limited }, { status: 429 });
 
   const form = await req.formData();
   const file = form.get('photo');

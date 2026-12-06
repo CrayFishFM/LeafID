@@ -68,7 +68,7 @@ export async function moderatePhoto(id: string, action: 'approve' | 'reject' | '
   const result = await run(async () => {
     await requireAdmin();
     await moderate(id, action, species);
-    return { approve: 'Photo approved', reject: 'Photo removed from the community', reopen: 'Votes cleared — back in the review queue' }[action];
+    return { approve: 'Photo approved', reject: 'Photo removed — it will be deleted for good in 2 days unless you reset its votes', reopen: 'Votes cleared — back in the review queue' }[action];
   }, null);
   return { ...result, sub: result.ok ? await getSubmission(id, null) : null };
 }

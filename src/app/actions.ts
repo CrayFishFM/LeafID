@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { clampHints } from '@/lib/adaptive';
 import { requireUser } from '@/lib/auth';
-import { castVote, deleteSubmission } from '@/lib/community';
+import { castVote, deleteSubmission, toReviewItem } from '@/lib/community';
 import { speciesForKey } from '@/lib/photos';
 import { LEAF_MAX_HINTS, SKIPPED } from '@/lib/answers';
 import { getLeaf, isSpecies } from '@/lib/leaf';
@@ -40,8 +40,10 @@ export async function submitAnswer(imageKey: string, chosen: string, hints: numb
 
 export async function vote(submissionId: string, species: string) {
   const user = await requireUser();
+  // Guests are free to create, so one person could otherwise verify their own upload from a second guest.
+  if (user.isAnonymous) throw new Error('Create a free account to vote on photos');
   // No revalidation: the card reveals the result in place, and a refresh would drop it from the queue.
-  return await castVote(submissionId, user.id, species);
+  return toReviewItem(await castVote(submissionId, user.id, species));
 }
 
 export async function removeSubmission(submissionId: string) {

@@ -19,6 +19,8 @@ function allow(userId: string): boolean {
 export async function POST(req: Request) {
   const session = await getSession();
   if (!session) return Response.json({ error: 'Please sign in first' }, { status: 401 });
+  // Guests are free to create, which would make the per-user cap meaningless.
+  if (session.user.isAnonymous) return Response.json({ error: 'Create a free account to use leaf identification' }, { status: 403 });
   if (!allow(session.user.id)) {
     return Response.json({ error: 'Too many identifications — try again in a bit' }, { status: 429 });
   }

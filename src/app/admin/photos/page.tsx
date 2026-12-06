@@ -23,6 +23,7 @@ export default async function AdminPhotos(props: PageProps<'/admin/photos'>) {
     <div className="stack">
       <p className="small muted" style={{ margin: 0 }}>
         Approving or rejecting is final — later votes won&apos;t change it. &ldquo;Reset votes&rdquo; hands a photo back to the crowd.
+        Rejected photos are deleted for good 2 days after rejection.
       </p>
       <div className="segmented">
         {FILTERS.map((f) => (

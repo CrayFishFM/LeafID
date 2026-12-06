@@ -13,6 +13,13 @@ export const AGREEMENT = 0.7;
 /** After this many votes with no agreement, the photo is marked disputed. */
 export const DISPUTE_AFTER = 6;
 
+/** A photo an admin rejected is deleted for good this long after the rejection (until then it can be reset). */
+export const REJECTED_KEEP_MS = 2 * 24 * 60 * 60 * 1000;
+
+/** Uploads allowed per account: Pl@ntNet checks every one, and the bytes are stored in MySQL. */
+export const UPLOADS_PER_HOUR = 10;
+export const UPLOADS_PER_DAY = 30;
+
 /** Plain-language version of the rule above, for page copy. */
 export function verificationRule() {
   if (MIN_VOTES === 1) {
@@ -59,6 +66,29 @@ interface Row {
 const SELECT =
   'SELECT s.*, u.name AS uploader, CASE WHEN u.isAnonymous = 1 THEN NULL ELSE u.email END AS uploader_email ' +
   'FROM submission s LEFT JOIN `user` u ON u.id = s.user_id';
+
+/**
+ * What a voter's browser gets for a photo in the review queue. Never the uploader's email or id, and
+ * nothing about the uploader's claim or the tally until this viewer has voted (the review is blind).
+ */
+export interface ReviewItem {
+  id: string;
+  uploader: string;
+  note: string | null;
+  myVote: string | null;
+  /** Only once the viewer has voted. */
+  result: { status: SubmissionStatus; claimed: string; tally: { species: string; count: number }[] } | null;
+}
+
+export function toReviewItem(sub: Submission): ReviewItem {
+  return {
+    id: sub.id,
+    uploader: sub.uploader,
+    note: sub.note,
+    myVote: sub.myVote,
+    result: sub.myVote === null ? null : { status: sub.status, claimed: sub.claimed, tally: sub.tally },
+  };
+}
 
 /** Attach vote tallies (and the viewer's own vote) to rows with two queries total. */
 async function hydrate(rows: Row[], viewerId: string | null): Promise<Submission[]> {
@@ -112,6 +142,18 @@ function sniff(buf: Buffer): string | null {
  * `approve`: an admin uploading their own photo can verify it straight away (an admin decision).
  * `autoScore`: Pl@ntNet agreed with `claimed` this confidently, so it's verified without a vote.
  */
+/** Null when the account may upload now, else why not. Counted from the database, so restarts don't reset it. */
+export async function uploadLimitReached(userId: string): Promise<string | null> {
+  const now = Date.now();
+  const row = await one<{ hour: number | null; day: number | null }>(
+    `SELECT SUM(created_at >= ?) AS hour, COUNT(*) AS day FROM submission WHERE user_id = ? AND created_at >= ?`,
+    [now - 3_600_000, userId, now - 86_400_000],
+  );
+  if (Number(row?.hour ?? 0) >= UPLOADS_PER_HOUR) return `You can upload ${UPLOADS_PER_HOUR} photos an hour — try again a bit later`;
+  if (Number(row?.day ?? 0) >= UPLOADS_PER_DAY) return `You can upload ${UPLOADS_PER_DAY} photos a day — try again tomorrow`;
+  return null;
+}
+
 export async function createSubmission(
   userId: string, claimed: string, file: Buffer, note: string | null, approve = false, autoScore: number | null = null,
 ) {
@@ -144,8 +186,12 @@ export async function getSubmission(id: string, viewerId: string | null): Promis
   return (await hydrate(rows, viewerId))[0] ?? null;
 }
 
-export async function submissionImage(id: string): Promise<{ data: Buffer; mime: string } | null> {
-  return (await one<{ data: Buffer; mime: string }>(`SELECT data, mime FROM submission_image WHERE submission_id = ?`, [id])) ?? null;
+export async function submissionImage(id: string): Promise<{ data: Buffer; mime: string; status: SubmissionStatus; userId: string } | null> {
+  const row = await one<{ data: Buffer; mime: string; status: SubmissionStatus; user_id: string }>(
+    `SELECT i.data, i.mime, s.status, s.user_id FROM submission_image i JOIN submission s ON s.id = i.submission_id WHERE i.submission_id = ?`,
+    [id],
+  );
+  return row ? { data: row.data, mime: row.mime, status: row.status, userId: row.user_id } : null;
 }
 
 /**
@@ -272,15 +318,34 @@ export async function moderate(id: string, action: 'approve' | 'reject' | 'reope
   if (!(await one(`SELECT 1 FROM submission WHERE id = ?`, [id]))) throw new Error('Photo not found');
   if (action === 'approve') {
     if (!species || !(await isSpecies(species))) throw new Error('Choose a species to approve as');
-    await exec(`UPDATE submission SET status = 'verified', consensus = ?, moderated = 1, auto_score = NULL WHERE id = ?`, [species, id]);
+    await exec(
+      `UPDATE submission SET status = 'verified', consensus = ?, moderated = 1, auto_score = NULL, rejected_at = NULL WHERE id = ?`,
+      [species, id],
+    );
   } else if (action === 'reject') {
-    await exec(`UPDATE submission SET status = 'rejected', consensus = NULL, moderated = 1, auto_score = NULL WHERE id = ?`, [id]);
+    // Deleted for good REJECTED_KEEP_MS later (purgeRejected), unless an admin resets or approves it first.
+    await exec(
+      `UPDATE submission SET status = 'rejected', consensus = NULL, moderated = 1, auto_score = NULL, rejected_at = ? WHERE id = ?`,
+      [Date.now(), id],
+    );
   } else {
     await transaction(async (conn) => {
       await conn.execute(`DELETE FROM vote WHERE submission_id = ?`, [id]);
-      await conn.execute(`UPDATE submission SET status = 'pending', consensus = NULL, moderated = 0, auto_score = NULL WHERE id = ?`, [id]);
+      await conn.execute(
+        `UPDATE submission SET status = 'pending', consensus = NULL, moderated = 0, auto_score = NULL, rejected_at = NULL WHERE id = ?`,
+        [id],
+      );
     });
   }
+}
+
+/** Delete photos rejected more than REJECTED_KEEP_MS ago (their image and votes go with them). */
+export async function purgeRejected() {
+  // Rejected before rejected_at existed: start their clock now.
+  await exec(`UPDATE submission SET rejected_at = ? WHERE status = 'rejected' AND rejected_at IS NULL`, [Date.now()]);
+  const res = await exec(`DELETE FROM submission WHERE status = 'rejected' AND rejected_at < ?`, [Date.now() - REJECTED_KEEP_MS]);
+  if (res.affectedRows) console.log(`[community] deleted ${res.affectedRows} photo(s) rejected over 2 days ago`);
+  return res.affectedRows;
 }
 
 export async function adminDeleteSubmission(id: string) {

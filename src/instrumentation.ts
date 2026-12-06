@@ -62,8 +62,14 @@ export async function register() {
   await sweep();
   setInterval(sweep, 24 * 60 * 60 * 1000).unref();
 
-  // Promote existing accounts listed in ADMIN_EMAILS.
+  // Delete photos an admin rejected more than two days ago; hourly so none outlive that by much.
+  const { purgeRejected } = await import('./lib/community');
+  const purge = () => purgeRejected().catch((e) => console.error('[community] rejected-photo cleanup failed:', e.message));
+  await purge();
+  setInterval(purge, 60 * 60 * 1000).unref();
+
+  // Promote existing accounts listed in ADMIN_EMAILS, once they've proven they own the address.
   for (const email of ADMIN_EMAILS) {
-    await exec("UPDATE `user` SET role = 'admin' WHERE LOWER(email) = ? AND (role IS NULL OR role != 'admin')", [email]);
+    await exec("UPDATE `user` SET role = 'admin' WHERE LOWER(email) = ? AND emailVerified = 1 AND (role IS NULL OR role != 'admin')", [email]);
   }
 }

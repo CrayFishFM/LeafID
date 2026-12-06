@@ -38,14 +38,15 @@ export const COURSES: Course[] = [
   {
     id: 'dendrology',
     title: 'Dendrology',
-    subject: 'Tree, conifer & twig ID',
-    blurb: 'The Ontario tree list by leaf, needle, cone and winter twig, with a key for a leaf in hand.',
-    topics: ['conifers', 'twigs'],
+    subject: 'Tree, conifer, twig & bark ID',
+    blurb: 'The Ontario tree list by leaf, needle, cone, winter twig and bark, with a key for a leaf in hand.',
+    topics: ['conifers', 'twigs', 'bark'],
     primary: { label: 'Practise leaf ID', href: '/quiz' },
     units: [
       { name: 'Leaf ID', links: [{ label: 'Practise', href: '/quiz' }, { label: 'Field guide', href: '/learn' }, { label: 'Key', href: '/learn/key' }] },
       quiz('Conifers', 'conifers'),
       quiz('Twigs', 'twigs'),
+      quiz('Bark', 'bark'),
     ],
   },
   {

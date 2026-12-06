@@ -1,3 +1,4 @@
+import { BARK } from './bark';
 import { CONIFER_DEFECTS } from './conifer-defects';
 import { CONIFERS } from './conifers';
 import { DEFECTS } from './defects';
@@ -16,7 +17,7 @@ export type { Topic, TopicItem } from './types';
  * here does not overwrite the database. New topics, new items and new photos are picked up.
  * Put a topic's photos in public/quizzes/<id>/.
  */
-export const TOPIC_SEED: Topic[] = [FISH, DEFECTS, WATERBIRDS, HERPS, CONIFERS, CONIFER_DEFECTS, TWIGS, RAPTORS];
+export const TOPIC_SEED: Topic[] = [FISH, DEFECTS, WATERBIRDS, HERPS, CONIFERS, CONIFER_DEFECTS, TWIGS, RAPTORS, BARK];
 
 export function topicItem(topic: Topic, id: string): TopicItem | undefined {
   return topic.items.find((i) => i.id === id);

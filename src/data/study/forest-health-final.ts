@@ -106,8 +106,8 @@ const CARDS: StudyCard[] = [
     test: [
       mc('The alternate host of white pine blister rust is…', ['Ribes (currants and gooseberries)', 'Red oak', 'Balsam fir', 'Raspberry'], 0, 'Ribes spp.'),
       tf('White pine blister rust can spread directly from pine to pine.', false, 'It must pass through Ribes first.'),
-      mc('Pines are infected in…', ['Early spring', 'Mid-winter', 'Late summer and early fall', 'Only in drought years'], 2, 'Basidiospores from Ribes infect pine needles in late summer / early fall.'),
-      mc('The fungus enters the pine through…', ['The roots', 'The needles', 'Pruning wounds only', 'The cones'], 1, 'Through needles (stomata), then into the twig and branch.'),
+      mc('White pines are infected by blister rust in…', ['Early spring', 'Mid-winter', 'Late summer and early fall', 'Only in drought years'], 2, 'Basidiospores from Ribes infect pine needles in late summer / early fall.'),
+      mc('White pine blister rust spores (from Ribes) get into a white pine through its…', ['Roots', 'Needles', 'Pruning wounds', 'Cones'], 1, 'Needles: basidiospores from Ribes enter through the stomata, then the fungus grows into the twig and branch.'),
     ],
   },
   {
@@ -146,8 +146,8 @@ const CARDS: StudyCard[] = [
       'Also: resistant stock, and no shipping of pine nursery stock from infected areas. Removing Ribes rarely works (it regrows from roots; birds spread seed).',
     ],
     test: [
-      mc('In a young white pine plantation, prune healthy trees up to…', ['1 m', '2.5 m', '5 m', '10 m'], 1, '2.5 m: 99% of infections happen within 2.5 m of the ground.'),
-      mc('A canker on a branch is worth pruning off if it is more than ___ from the main stem.', ['1 cm', '10 cm', '1 m', '2.5 m'], 1, 'More than 10 cm. Closer than that, the fungus will still reach the stem.'),
+      mc('To protect a young white pine plantation from blister rust, prune the lower branches of healthy trees up to…', ['1 m', '2.5 m', '5 m', '10 m'], 1, '2.5 m: 99% of infections happen within 2.5 m of the ground.'),
+      mc('A blister rust canker on a branch is worth pruning off if it is more than ___ from the main stem.', ['1 cm', '10 cm', '1 m', '2.5 m'], 1, 'More than 10 cm. Closer than that, the fungus will still reach the stem.'),
       mc('Tending a stand reduces blister rust mainly by…', ['Adding nutrients', 'Increasing wind circulation, so the stand is drier', 'Attracting woodpeckers', 'Shading the pine'], 1, 'Better air flow dries the stand; spores need moisture.'),
       mc('In a mature forest, a white pine with blister rust on the stem is…', ['Pruned to 2.5 m', 'Marked for removal and cut at harvest', 'Left as a mast tree', 'Sprayed with Bt'], 1, 'Marked UGS for removal by the tree markers.'),
       tf('Removing Ribes plants is usually very successful at stopping blister rust.', false, 'Ribes regrows from root pieces and birds spread the seeds.'),

@@ -47,6 +47,16 @@ export const multi = (q: string, choices: string[], answers: number[], why: stri
 export const typed = (q: string, accept: string[], why: string, near?: string[]): TestQuestion => ({ kind: 'type', q, accept, why, near });
 export const order = (q: string, items: string[], why: string): TestQuestion => ({ kind: 'order', q, order: items, why });
 
+/**
+ * A reused card without some of its practice test questions, for when a review only covers part of
+ * it. With no questions listed, the card becomes flashcard only.
+ */
+export function withoutTests(card: StudyCard, ...drop: string[]): StudyCard {
+  const missing = drop.find((q) => !card.test?.some((t) => t.q === q));
+  if (missing) throw new Error(`No "${missing}" test question on "${card.q}"`);
+  return { ...card, test: drop.length ? card.test?.filter((t) => !drop.includes(t.q)) : undefined };
+}
+
 export interface SortDrill {
   id: string;
   title: string;

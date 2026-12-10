@@ -10,7 +10,7 @@ import { ECOLOGY } from './ecology';
 import { FOREST_ENVIRONMENT } from './forest-environment';
 import { REMOTE_SENSING } from './remote-sensing';
 import { photoCards, studyImage } from './remote-sensing-photos';
-import { mc, multi, order, tf, typed, type RankDrill, type SortDrill, type StudyCard, type StudyGuide } from './types';
+import { mc, multi, order, tf, typed, type RankDrill, type SortDrill, type StudyCard, type StudyGuide, withoutTests } from './types';
 
 const PLOTS = 'Field plots & data';
 const WATER = 'Water & wetlands';
@@ -137,7 +137,6 @@ const CARDS: StudyCard[] = [
     test: [
       multi('Select the advantages of a Vertex over a clinometer.', ['Calculates height for you', 'No tape needed for distance', 'Can check plot radius', 'Never needs calibration', 'Needs no batteries'], [0, 1, 2], 'It does need batteries and calibration.'),
       mc('A Vertex measures distance using…', ['Sound (ultrasound)', 'GPS', 'Radar', 'A magnetic field'], 0, 'Ultrasound to a transponder on the tree.'),
-      typed('How many times a day should a Vertex be calibrated?', ['2', 'twice', 'two'], 'Morning and afternoon, and after a 10 °C temperature change.'),
     ],
   },
   {
@@ -150,7 +149,6 @@ const CARDS: StudyCard[] = [
     test: [
       mc('In an area-based LiDAR inventory, field plots are used to…', ['Train and check the model that predicts attributes like volume', 'Power the sensor', 'Replace the LiDAR', 'Remove clouds'], 0, 'Plot measurements plus plot LiDAR statistics are the training data.'),
       tf('LiDAR inventories can be made without any ground plots.', false, 'LiDAR needs calibration plots to predict inventory attributes.'),
-      mc('Which machine-learning algorithm does the OWA private land inventory use?', ['Random Forest', 'Linear regression', 'Photogrammetry', 'K-means'], 0, 'Random Forest: easy to use, but a black box that needs many plots and can’t extrapolate.'),
     ],
   },
   {
@@ -516,9 +514,10 @@ const CARDS: StudyCard[] = [
       order('Put the systems in order by how much canopy is left after the first cut, least first.', ['Clearcut with no trees left', 'Seed tree', 'Uniform shelterwood', 'Selection'], 'Clearcut, seed tree, shelterwood, selection.'),
     ],
   },
-  borrow(ECOLOGY, 'Describe the clearcut system (CC).', 27, HUMAN),
-  borrow(ECOLOGY, 'Describe the shelterwood system (SH).', 27, HUMAN),
-  borrow(ECOLOGY, 'Describe the selection system (SEL).', 27, HUMAN),
+  // Background for the card above. Their tests are Ecology midterm detail, not telling them apart on imagery.
+  withoutTests(borrow(ECOLOGY, 'Describe the clearcut system (CC).', 27, HUMAN)),
+  withoutTests(borrow(ECOLOGY, 'Describe the shelterwood system (SH).', 27, HUMAN)),
+  withoutTests(borrow(ECOLOGY, 'Describe the selection system (SEL).', 27, HUMAN)),
 
   // ---- Drones, LiDAR & GIS ----
   {
@@ -598,7 +597,7 @@ const CARDS: StudyCard[] = [
       tf('Drone photogrammetry needs overlapping photos.', true, 'The same point must be seen from different positions to calculate its 3D location.'),
     ],
   },
-  ...midterm(5, 32, DRONES),
+  ...midterm(5, 32, DRONES).map((c) => withoutTests(c, 'In what year was using photographs to make topographic maps first considered?')),
   {
     n: 33, section: DRONES, q: 'Are remote sensing outputs from drones useful to a forest landowner?',
     a: [
@@ -664,8 +663,7 @@ const CARDS: StudyCard[] = [
       multi('Which of these would need an AOC?', ['Raptor nest', 'Lake shoreline', 'Mineral lick', 'Trapper’s cabin', 'A finished log landing'], [0, 1, 2, 3], 'Each is a feature, land use or value that operations could affect.'),
     ],
   },
-  ...midterm(34, 45),
-  ...midterm(37, 46),
+  ...midterm(37, 46).filter((c) => c.q !== 'Where do the common commercial species usually occur (site)?'),
   borrow(ECOLOGY, 'Describe Ontario’s Boreal forest region and its dominant species.', 46, MIDTERM),
   borrow(ECOLOGY, 'Describe Ontario’s Great Lakes–St. Lawrence forest region and its dominant species.', 46, MIDTERM),
   borrow(ECOLOGY, 'Describe Ontario’s Deciduous (Carolinian) forest region.', 46, MIDTERM),

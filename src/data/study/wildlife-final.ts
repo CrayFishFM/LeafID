@@ -5,7 +5,7 @@
  */
 
 import { FOREST_HEALTH_FINAL } from './forest-health-final';
-import { mc, multi, order, tf, typed, type RankDrill, type SortDrill, type StudyCard, type StudyGuide } from './types';
+import { mc, multi, order, tf, typed, type RankDrill, type SortDrill, type StudyCard, type StudyGuide, withoutTests } from './types';
 import { WILDLIFE } from './wildlife';
 import { raptorCards, wildlifePhotos } from './wildlife-photos';
 
@@ -177,33 +177,6 @@ const CARDS: StudyCard[] = [
       multi('What do you do when you find a stick nest on Crown land?', ['Take a GPS location', 'Mark the tree with a blue N or flagging', 'Take a picture', 'Fill out the form and send it in', 'Climb up to count the eggs'], [0, 1, 2, 3], 'Location, mark, picture, form, send.'),
       tf('On Crown land, only eagle and osprey nests need to be reported.', false, 'ALL stick nests must be reported.'),
       mc('A nest tree is marked with…', ['A blue N', 'An orange X', 'A yellow ring', 'A red H'], 0, 'A blue N, or flagging tape.'),
-    ],
-  },
-  {
-    section: NESTS, extra: true, q: 'What is the difference between an active, inactive and occupied nest?',
-    a: [
-      'Occupied: in use now (eggs, young, adults tending it, or fresh decoration).',
-      'Active (bald eagle, osprey, great gray owl, goshawk, red-shouldered hawk): used at least once in the past 5 years.',
-      'Inactive: documented as not used for the past 3 years.',
-    ],
-    check: 'From your stick nest AOC assignment and the Stand and Site Guide, not the review.',
-    test: [
-      mc('A red-shouldered hawk nest counts as “active” if it was used at least once in the past…', ['5 years', '1 year', '3 years', '10 years'], 0, 'Within the past 5 years.'),
-      mc('Eggs, young or fresh green decoration mean a nest is…', ['Occupied', 'Inactive', 'Abandoned', 'A squirrel nest'], 0, 'Occupied: in use now.'),
-    ],
-  },
-  {
-    section: NESTS, extra: true, q: 'What AOC radius goes around an occupied nest of each common raptor?',
-    a: [
-      '200 m: barred owl.',
-      '100 m: broad-winged hawk, Cooper’s hawk, great horned owl, long-eared owl, red-tailed hawk.',
-      '50 m: common raven, merlin, sharp-shinned hawk.',
-      'The limits on harvest apply during the critical breeding period, e.g. April 1 to July 31 for the broad-winged hawk.',
-    ],
-    check: 'From the Stand and Site Guide (Table 4.2e), which you used for the nest assignment, not the review.',
-    test: [
-      mc('What AOC radius goes around an occupied broad-winged hawk nest?', ['100 m', '50 m', '200 m', '300 m'], 0, '100 m.'),
-      mc('Which occupied nest gets a 200 m AOC?', ['Barred owl', 'Merlin', 'Common raven', 'Red-tailed hawk'], 0, 'Barred owl.'),
     ],
   },
   {
@@ -446,7 +419,7 @@ const CARDS: StudyCard[] = [
   },
 
   // ---- Species at risk & invasives ----
-  { ...borrow(WILDLIFE, 'Species at Risk Act: what is it, and what are the 4 levels?', 21, SAR) },
+  withoutTests(borrow(WILDLIFE, 'Species at Risk Act: what is it, and what are the 4 levels?', 21, SAR), 'What year was SARA proclaimed?', 'The federal status of a species is set by…'),
   {
     n: 21, section: SAR, q: 'Which raptors are species at risk, and why?',
     a: [
@@ -515,8 +488,9 @@ const CARDS: StudyCard[] = [
       multi('Which trees are species at risk in Ontario?', ['Butternut', 'Black ash', 'Trembling aspen', 'Balsam fir', 'Sugar maple'], [0, 1], 'Butternut and black ash.'),
     ],
   },
-  { ...borrow(WILDLIFE, 'Be able to identify/name the shoreline and aquatic bird SAR species.', 21, SAR) },
-  { ...borrow(WILDLIFE, 'Be able to identify/name the reptile and amphibian SAR species.', 21, SAR) },
+  // Midterm groups the final review doesn't list, kept as flashcards because it says to know "all the SAR species from PowerPoint".
+  withoutTests(borrow(WILDLIFE, 'Be able to identify/name the shoreline and aquatic bird SAR species.', 21, SAR)),
+  withoutTests(borrow(WILDLIFE, 'Be able to identify/name the reptile and amphibian SAR species.', 21, SAR)),
   {
     n: 22, section: SAR, q: 'Which invasive ANIMALS should you know?',
     a: [
@@ -544,7 +518,7 @@ const CARDS: StudyCard[] = [
       multi('Which are ways invasive species spread?', ['Moving firewood', 'Boats and trailers', 'Garden plants', 'Ship ballast water', 'Prescribed burning'], [0, 1, 2, 3], 'All moved by people.'),
     ],
   },
-  borrow(FOREST_HEALTH_FINAL, 'What is an invasive species?', 22, SAR),
+  withoutTests(borrow(FOREST_HEALTH_FINAL, 'What is an invasive species?', 22, SAR), 'Asian longhorned beetle likely reached Canada in…'),
   borrow(FOREST_HEALTH_FINAL, 'What ground-cover invasives were covered, and why are they a problem?', 22, SAR),
 
   // ---- Deer, moose & fur bearers ----
@@ -597,17 +571,10 @@ const CARDS: StudyCard[] = [
       'Signs: weight loss, tremors, drooling, drooping head, no fear of people.',
       'Not found in Ontario’s wild animals so far (more than 16,000 tested since 2002).',
     ],
-    test: [
-      mc('CWD is caused by…', ['Prions', 'A fungus', 'A virus', 'Ticks'], 0, 'Misfolded proteins. It is always fatal.'),
-      tf('CWD has been confirmed in Ontario’s wild deer.', false, 'Not according to the lecture.'),
-    ],
   },
   {
     section: MAMMALS, extra: true, q: 'What happened to elk in Ontario?',
     a: ['Wiped out in Ontario by the late 1800s.', 'Brought back in 1998–2001 in four areas, including Bancroft–North Hastings.', 'Limited hunting since 2011.'],
-    test: [
-      mc('Elk in Ontario were…', ['Wiped out, then reintroduced in 1998–2001', 'Never present', 'Always common', 'Introduced as an invasive'], 0, 'A native species brought back.'),
-    ],
   },
   {
     n: 25, section: MAMMALS, q: 'Beaver dam vs beaver lodge vs muskrat house: what is the difference?',
@@ -632,7 +599,6 @@ const CARDS: StudyCard[] = [
       mc('A muskrat’s tail is…', ['Thin and flattened from side to side', 'Wide, flat and paddle-shaped', 'Bushy', 'Very short'], 0, 'The paddle tail is the beaver.'),
     ],
   },
-  borrow(WILDLIFE, 'Aquatic areas: MAFAs and beaver habitat. What are they and how are they managed?', 25, MAMMALS),
   {
     n: 26, section: MAMMALS, q: 'Which animals have a seasonal fur colour change?',
     a: [
@@ -737,10 +703,6 @@ const CARDS: StudyCard[] = [
       'Triangulation: take bearings from two or more spots; the animal is where they cross.',
       'The tag should weigh no more than 5% of the animal’s body weight.',
       'Motus: a network of towers that tracks small tagged birds and bats.',
-    ],
-    test: [
-      typed('A tag should weigh no more than what percent of the animal’s body weight?', ['5'], '5% or less.'),
-      mc('Finding an animal from bearings taken at two or more places is…', ['Triangulation', 'Stratification', 'Declination', 'Pacing'], 0, 'The animal is where the bearings cross.'),
     ],
   },
 

@@ -14,13 +14,15 @@ export interface Photo {
   /** Asked instead of the guide's default question. */
   ask?: string;
   check?: string;
+  /** Flashcard only: in the lecture, but not on the review. */
+  noTest?: boolean;
 }
 
 export const studyImage = (course: string, file: string, alt: string) => ({ src: `/study/${course}/${file}.jpg`, alt });
 
 /** One card per photo. Known cards are remembered by question, so each is numbered: add new photos at the end. */
 export const photoCards = (course: string, photos: Photo[], section: string, question: string): StudyCard[] =>
-  photos.map(({ file, name, alt, clues, wrong, ask = question, check }, i) => {
+  photos.map(({ file, name, alt, clues, wrong, ask = question, check, noTest }, i) => {
     const q = `Photo ${i + 1}: ${ask}`;
-    return { section, extra: true, q, a: [`${name}.`, ...clues], check, image: studyImage(course, file, alt), test: [mc(q, [name, ...wrong], 0, clues[0])] };
+    return { section, extra: true, q, a: [`${name}.`, ...clues], check, image: studyImage(course, file, alt), test: noTest ? undefined : [mc(q, [name, ...wrong], 0, clues[0])] };
   });

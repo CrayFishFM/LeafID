@@ -159,7 +159,7 @@ const CARDS: StudyCard[] = [
     image: studyImage('fri-label', 'Handwritten stand label: 152, then Mh4 He2 Ms2 Be1 Bw1 with Mh underlined, then 100-60′-0.7, then 2, then 176'),
     a: [
       '152: stand number.',
-      'Mh4 He2 Ms2 Be1 Bw1: species composition (40% sugar maple, 20% hemlock, 20% silver maple, 10% beech, 10% white birch). The working group, Mh, is underlined.',
+      'Mh4 He2 Ms2 Be1 Bw1: species composition (40% sugar maple, 20% hemlock, 20% soft maple, 10% beech, 10% white birch). The working group, Mh, is underlined.',
       '100-60′-0.7: age 100 years, height 60 feet, stocking 0.7.',
       '2: site class.',
       '176: area. Height is in feet, so the area is in ACRES.',

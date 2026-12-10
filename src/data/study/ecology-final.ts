@@ -47,7 +47,6 @@ const CARDS: StudyCard[] = [
       mc('A late spring frost that kills conelets is which cause of seed loss?', ['Climatic factors', 'Site condition', 'Predation', 'Disease'], 0, 'Climatic factors.'),
     ],
   },
-  borrow('Define pollination, seed stratification, germination and viability.', SEED),
   {
     section: SEED, extra: true, q: 'What are the guidelines for collecting seed?',
     a: [
@@ -59,7 +58,7 @@ const CARDS: StudyCard[] = [
     ],
     test: [
       mc('Seed should be collected from about how many trees in a stand?', ['15 to 20', '1 or 2', '3 to 5', 'Over 100'], 0, 'Spread through the stand, for genetic diversity. The stand itself should have over 100 seed-bearing trees.'),
-      mc('Why collect from many trees?', ['Genetic diversity', 'To fill the bags faster', 'To thin the stand', 'To spread disease resistance to insects'], 0, 'Diversity and a high level of fitness.'),
+      mc('Why collect from many trees?', ['Genetic diversity', 'To fill the bags faster', 'To thin the stand', 'So the cones ripen faster'], 0, 'Diversity and a high level of fitness.'),
     ],
   },
 
@@ -198,7 +197,6 @@ const CARDS: StudyCard[] = [
       'Never take more than 25% of the crown.',
       'Keep living branches on at least 2/3 of the tree’s height.',
       'Three cuts: undercut partway through, cut the branch off farther out, then a final cut just outside the branch collar.',
-      'Don’t flush cut, top or lion-tail a tree.',
     ],
     test: [
       mc('When is the best time to prune living branches?', ['The dormant season', 'Midsummer', 'Early spring at bud break', 'Any time'], 0, 'Less sap loss; fungi and insects are dormant too.'),
@@ -461,7 +459,6 @@ const CARDS: StudyCard[] = [
     ],
   },
   borrow('What are serotinous cones?', DISTURB),
-  borrow('What is the difference between primary and secondary succession?', DISTURB),
   {
     section: DISTURB, extra: true, q: 'How much of Canada’s and Ontario’s forest was disturbed (State of Canada’s Forests 2024)?',
     a: ['Canada: 4.6% burned, 3.5% affected by insects, 0.2% harvested.', 'Ontario: 0.6% burned, 3.5% affected by insects, 0.1% harvested.', 'Harvest is by far the smallest.'],
@@ -503,9 +500,8 @@ const CARDS: StudyCard[] = [
     n: 35, section: HARVEST, q: 'Which guide is used in Ontario to help forest managers create their forest management plans? (full name)',
     a: [
       'Forest Management Guide to Silviculture in the Great Lakes–St. Lawrence and Boreal Forests of Ontario.',
-      'The lecture calls it “the silviculture guide”. It helps planning teams choose silviculture activities that meet their objectives.',
+      'Its cover is on the lecture slide, which calls it “the silviculture guide”. It helps planning teams choose silviculture activities that meet their objectives.',
     ],
-    check: 'The full name isn’t written in the lecture text; this is the MNR’s current silviculture guide. Check it against the cover shown on the slide.',
     test: [
       mc('Which guide helps planning teams choose silviculture treatments?', ['Forest Management Guide to Silviculture in the Great Lakes–St. Lawrence and Boreal Forests of Ontario', 'Ontario Wetland Evaluation System', 'State of Canada’s Forests', 'A Field Guide to Forest Insects'], 0, 'The silviculture guide.'),
     ],
@@ -532,8 +528,19 @@ const CARDS: StudyCard[] = [
       multi('Selection harvests mimic…', ['Small wind bursts', 'Disease', 'Ice storms', 'Crown fires', 'Large insect infestations'], [0, 1, 2], 'Small gaps, one or a few trees at a time.'),
     ],
   },
-  ...['What are the 3 silvicultural systems, and which shade tolerance goes with each?', 'Describe the clearcut system (CC).', 'Describe the shelterwood system (SH).', 'Describe the selection system (SEL).']
-    .map((q) => borrow(q, HARVEST)),
+  {
+    section: HARVEST, extra: true, q: 'How is regeneration achieved in each silvicultural system?',
+    a: [
+      'Clearcut: artificial regeneration (planting) is required, unless it is poplar.',
+      'Shelterwood: natural or artificial. Thinned from below: intermediate, suppressed and undesirable trees (red maple, balsam fir) are removed.',
+      'Selection: natural regeneration, in a stand with trees of many ages.',
+    ],
+    test: [
+      mc('Which system relies on natural regeneration in a multi-aged stand?', ['Selection', 'Clearcut', 'Shelterwood', 'None'], 0, 'Young trees are already growing when others are removed.'),
+      mc('Which species does NOT need planting after a clearcut?', ['Poplar', 'Jack pine', 'Red pine', 'White spruce'], 0, 'Poplar suckers from its roots.'),
+      mc('“Thinning from below” in a shelterwood removes…', ['Intermediate, suppressed and undesirable trees', 'The tallest, healthiest trees', 'Only dead trees', 'Every tree in the stand'], 0, 'E.g. red maple and balsam fir under white pine.'),
+    ],
+  },
   {
     section: HARVEST, extra: true, q: 'What are Silviculture Ground Rules (SGRs)?',
     a: [

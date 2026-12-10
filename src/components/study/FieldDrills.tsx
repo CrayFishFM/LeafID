@@ -16,7 +16,7 @@ const normBearing = (s: string) => s.toUpperCase().replace(/[\s°º]/g, '');
 
 function isRight(p: Problem, value: string) {
   if (typeof p.answer === 'string') return normBearing(value) === normBearing(p.answer);
-  const n = Number(value.replace(/[,\s°m]/g, ''));
+  const n = Number(value.replace(/[,\s°%m]/g, '').replace('−', '-'));
   return !Number.isNaN(n) && Math.abs(n - p.answer) <= 0.05;
 }
 
@@ -90,9 +90,65 @@ function treeProblem(): Problem {
   };
 }
 
+// ---- Gradient & percent grade ----
+
+function gradientProblem(): Problem {
+  const up = Math.random() < 0.5;
+  const sign = up ? 1 : -1;
+  const s = up ? '+' : '−';
+  const word = up ? 'rises' : 'falls';
+  const rise = up ? 'Rise' : 'Fall';
+  const kind = pick(['percent', 'ratio', 'contours'] as const);
+  if (kind === 'ratio') {
+    const fall = randInt(2, 30);
+    const n = randInt(4, 40);
+    return {
+      text: `The ground ${word} ${fall} m over a horizontal distance of ${fall * n} m. Write the gradient as a ratio: 1 : ?`, answer: sign * n, unit: '',
+      steps: [`1 : ${s}(Run ÷ ${rise})`, `${fall * n} ÷ ${fall} = ${n}`, `1 : ${s}${n}`],
+    };
+  }
+  const pct = randInt(1, 25);
+  if (kind === 'percent') {
+    const run = randInt(2, 20) * 100;
+    const drop = (run * pct) / 100;
+    return {
+      text: `The ground ${word} ${drop} m over a horizontal distance of ${run} m. What is the percent grade?`, answer: sign * pct, unit: '%',
+      steps: [`${s}(${rise} ÷ Run) × 100%`, `${drop} ÷ ${run} × 100 = ${pct}`, `${s}${pct}%`],
+    };
+  }
+  const lines = randInt(2, 8);
+  const interval = pick([5, 10, 20]);
+  const cm = randInt(2, 10);
+  const scale = pick([10000, 20000, 50000]);
+  const run = (cm * scale) / 100;
+  const drop = lines * interval;
+  const grade = round2((drop / run) * 100);
+  return {
+    text: `On a 1:${scale.toLocaleString('en-CA')} map with a ${interval} m contour interval, B is ${lines} contour intervals ${up ? 'above' : 'below'} A and ${cm} cm away. What is the percent grade from A to B?`,
+    answer: sign * grade, unit: '%',
+    steps: [`${rise}: ${lines} × ${interval} m = ${drop} m`, `Run: ${cm} cm × ${scale / 100} m per cm = ${run} m`, `${drop} ÷ ${run} × 100 = ${grade}, so ${s}${grade}%`],
+  };
+}
+
+// ---- Prisms ----
+
+function prismProblem(): Problem {
+  const baf = pick([2, 3, 4]);
+  const inTrees = randInt(4, 14);
+  const border = randInt(0, 5);
+  const counted = Math.ceil(border / 2);
+  return {
+    text: `With a BAF ${baf} prism you count ${inTrees} IN trees and ${border} borderline ${border === 1 ? 'tree' : 'trees'}. What is the basal area?`,
+    answer: (inTrees + counted) * baf, unit: 'm²/ha',
+    steps: [`Count every other borderline, starting with the first: ${counted} of ${border}`, `(${inTrees} + ${counted}) × ${baf} = ${(inTrees + counted) * baf} m²/ha`],
+  };
+}
+
 const KINDS = {
   compass: { title: 'Bearings, azimuths & declination', blurb: 'NE = B · SE = 180 − B · SW = 180 + B · NW = 360 − B. West declination: subtract.', make: compassProblem },
   trees: { title: 'Suunto heights & calipers', blurb: 'Height = (Top − Bottom) × Distance ÷ Scale reciprocal. Calipers: average, then the divide by 4 rule.', make: treeProblem },
+  gradient: { title: 'Gradient & percent grade', blurb: 'Ratio = 1 : ±(Run ÷ Rise). Percent grade = ±(Rise ÷ Run) × 100%. Type − for downhill; on the exam, show the + for uphill too.', make: gradientProblem },
+  prism: { title: 'Basal area', blurb: 'BA = (IN trees + every other borderline) × BAF.', make: prismProblem },
 };
 
 /** Endless worked problems, with the working shown after each answer. */
@@ -141,7 +197,7 @@ export function FieldDrill({ kind }: { kind: keyof typeof KINDS }) {
           {checked !== null && (
             <div className={`card feedback ${checked ? '' : 'is-wrong'}`}>
               <p style={{ margin: '0 0 0.35rem' }}>
-                <strong>{checked ? 'Correct.' : 'Not quite.'}</strong> The answer is {p.answer}{p.unit === '°' ? '°' : p.unit ? ` ${p.unit}` : ''}.
+                <strong>{checked ? 'Correct.' : 'Not quite.'}</strong> The answer is {p.answer}{p.unit === '°' || p.unit === '%' ? p.unit : p.unit ? ` ${p.unit}` : ''}.
               </p>
               <ol className="small" style={{ margin: 0, paddingLeft: '1.2rem' }}>{p.steps.map((s) => <li key={s}>{s}</li>)}</ol>
             </div>

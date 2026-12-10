@@ -65,12 +65,12 @@ export const COURSES: Course[] = [
   {
     id: 'wildlife',
     title: 'Wildlife',
-    subject: 'Fish, birds, herps & review',
-    blurb: 'Ontario fish, water birds, reptiles and amphibians and forest raptors by photo, plus the midterm review.',
+    subject: 'Fish, birds, herps & reviews',
+    blurb: 'Ontario fish, water birds, reptiles and amphibians and forest raptors by photo, plus midterm and final reviews.',
     topics: ['fish', 'waterbirds', 'herps', 'raptors'],
-    primary: { label: 'Midterm review', href: '/courses/wildlife' },
+    primary: { label: 'Final test review', href: '/courses/wildlife/final' },
     units: [
-      { name: 'Midterm review', links: [{ label: 'Open', href: '/courses/wildlife' }] },
+      { name: 'Test reviews', links: [{ label: 'Final', href: '/courses/wildlife/final' }, { label: 'Midterm', href: '/courses/wildlife' }] },
       quiz('Fish', 'fish'),
       quiz('Water birds', 'waterbirds', [{ label: 'Duck pairs', href: '/quizzes/waterbirds/pairs' }]),
       quiz('Reptiles & amphibians', 'herps'),
@@ -80,23 +80,32 @@ export const COURSES: Course[] = [
   {
     id: 'forest-environment',
     title: 'Forest Environment',
-    subject: 'Midterm review',
-    blurb: 'Pacing, maps and UTM, compassing, DBH and heights, tree aging and prisms, with math drills.',
-    primary: { label: 'Open the study guide', href: '/courses/forest-environment' },
+    subject: 'Midterm & final reviews',
+    blurb: 'Pacing, maps and UTM, compassing, DBH and heights, prisms, terrain, gradients and the NTS, with math drills.',
+    primary: { label: 'Final exam review', href: '/courses/forest-environment/final' },
+    units: [
+      { name: 'Test reviews', links: [{ label: 'Final', href: '/courses/forest-environment/final' }, { label: 'Midterm', href: '/courses/forest-environment' }] },
+    ],
   },
   {
     id: 'ecology',
     title: 'Ecology',
-    subject: 'Midterm review',
-    blurb: 'Forest regions, shade tolerance, tree physiology, reproduction and succession.',
-    primary: { label: 'Open the study guide', href: '/courses/ecology' },
+    subject: 'Midterm & final reviews',
+    blurb: 'Forest regions, shade tolerance, tree physiology, succession, CODIT, natural disturbances and renewal.',
+    primary: { label: 'Final test review', href: '/courses/ecology/final' },
+    units: [
+      { name: 'Test reviews', links: [{ label: 'Final', href: '/courses/ecology/final' }, { label: 'Midterm', href: '/courses/ecology' }] },
+    ],
     photo: 'lib:Pt/1.jpg',
   },
   {
     id: 'remote-sensing',
     title: 'Remote Sensing',
-    subject: 'Midterm review',
-    blurb: 'Every review question as flashcards, plus scale problems, UTM zones and GIS sorting.',
-    primary: { label: 'Open the study guide', href: '/courses/remote-sensing' },
+    subject: 'Landforms, imagery & test reviews',
+    blurb: 'Landforms, wetlands, plots, drones and LiDAR with photo ID, scale problems and UTM zones, plus the midterm review.',
+    primary: { label: 'Final test review', href: '/courses/remote-sensing/final' },
+    units: [
+      { name: 'Test reviews', links: [{ label: 'Final', href: '/courses/remote-sensing/final' }, { label: 'Midterm', href: '/courses/remote-sensing' }] },
+    ],
   },
 ];

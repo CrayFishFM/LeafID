@@ -113,6 +113,7 @@ export function Flashcards({ guideId, cards, sections, allLabel }: { guideId: st
                   {known.has(c.q) && <span className="chip chip-ok">Known</span>}
                 </span>
               </div>
+              {c.image && <CardImage image={c.image} />}
               <Answer card={c} />
             </article>
           ))}

@@ -4,11 +4,12 @@ Study tools for forestry students, organised by course (formerly LeafID):
 
 - **Dendrology** – tree ID by leaf for the 26 species on the Ontario tree ID list (Mh, Mr, Ms, Mm, Mp, Or, Ow, Ob, Be, Iw, Bw, By, Al, Ew, Bd, Aw, Ab, Elderberry, Am, Bn, Wb, Staghorn sumac, Pl, Pt, Pb, Pd): field guide, leaf key and adaptive photo quiz (details below).
 - **Forest Health** – hardwood defect photo quiz. After naming a defect you rate it: minor / moderate / major and AGS / UGS (some ratings depend on a condition, e.g. a dark face scar over 900 cm²). A "rate only" mode (`/quizzes/defects/grade`) names the defect and asks just the rating. Ratings live in `src/data/topics/defects.ts` (code only, not admin-editable); grading answers are stored in `topic_attempt` under the topic id `defects:grade`.
-- **Ecology** – midterm review (`/courses/ecology`): forest regions, shade tolerance and silviculture, tree physiology (with a clickable trunk cross-section), reproduction and succession.
-- **Wildlife** – Ontario fish ID photo quiz.
-- **Remote Sensing** – midterm review (`/courses/remote-sensing`), with scale and cruise-line drills and a UTM zone explorer.
+- **Ecology** – midterm review (`/courses/ecology`): forest regions, shade tolerance and silviculture, tree physiology (with a clickable trunk cross-section), reproduction and succession. The final test review (`/courses/ecology/final`) covers site and tree associations, CODIT, crowns and leaves, natural disturbances and renewal.
+- **Wildlife** – photo quizzes for Ontario fish, water birds, reptiles and amphibians and forest raptors, a midterm review (`/courses/wildlife`) and a final test review (`/courses/wildlife/final`) with nests, owls, songbirds, species at risk, mammals, tracking and photo ID.
+- **Forest Environment** – midterm review (`/courses/forest-environment`) and final exam review (`/courses/forest-environment/final`), with drills for compass, height, basal area and gradient math.
+- **Remote Sensing** – midterm review (`/courses/remote-sensing`), with scale and cruise-line drills and a UTM zone explorer. The final test review (`/courses/remote-sensing/final`) adds landforms, wetlands, human-made features, drones and photo ID, and reuses the midterm cards for the material that comes back.
 
-Each midterm review is a `StudyGuide` in `src/data/study/` (flashcards, practice test, sorting and ordering drills) rendered by `StudyGuideTabs`; course-specific drills are passed in as extra tabs. Answers not taken straight from the lecture carry a `check` note that shows as "Check this".
+Each review is a `StudyGuide` in `src/data/study/` (flashcards, practice test, sorting and ordering drills) rendered by `StudyGuideTabs`; course-specific drills are passed in as extra tabs. Answers not taken straight from the lecture carry a `check` note that shows as "Check this".
 
 Courses are listed in `src/data/courses.ts`; `/courses` shows them (the old `/quizzes` list redirects there).
 

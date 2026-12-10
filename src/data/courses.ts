@@ -102,7 +102,7 @@ export const COURSES: Course[] = [
     id: 'remote-sensing',
     title: 'Remote Sensing',
     subject: 'Landforms, imagery & test reviews',
-    blurb: 'Landforms, wetlands, plots, drones and LiDAR with photo ID, scale problems and UTM zones, plus the midterm review.',
+    blurb: 'Landforms, wetlands, plots, drones and LiDAR, with scale problems and UTM zones, plus the midterm review.',
     primary: { label: 'Final test review', href: '/courses/remote-sensing/final' },
     units: [
       { name: 'Test reviews', links: [{ label: 'Final', href: '/courses/remote-sensing/final' }, { label: 'Midterm', href: '/courses/remote-sensing' }] },

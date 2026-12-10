@@ -8,8 +8,8 @@
 
 import { ECOLOGY } from './ecology';
 import { FOREST_ENVIRONMENT } from './forest-environment';
+import { studyImage as imageFor } from './photos';
 import { REMOTE_SENSING } from './remote-sensing';
-import { photoCards, studyImage } from './remote-sensing-photos';
 import { mc, multi, order, tf, typed, type RankDrill, type SortDrill, type StudyCard, type StudyGuide, withoutTests } from './types';
 
 const PLOTS = 'Field plots & data';
@@ -18,7 +18,8 @@ const LAND = 'Landforms & disturbances';
 const HUMAN = 'Human-made features';
 const DRONES = 'Drones, LiDAR & GIS';
 const MIDTERM = 'Midterm material';
-const PHOTOS = 'Photo ID';
+
+const studyImage = (file: string, alt: string) => imageFor('remote-sensing', file, alt);
 
 // ---- Reused cards ----
 
@@ -668,8 +669,6 @@ const CARDS: StudyCard[] = [
   borrow(ECOLOGY, 'Describe Ontario’s Great Lakes–St. Lawrence forest region and its dominant species.', 46, MIDTERM),
   borrow(ECOLOGY, 'Describe Ontario’s Deciduous (Carolinian) forest region.', 46, MIDTERM),
   ...midterm(4, 47),
-
-  ...photoCards(PHOTOS),
 ];
 
 // ---- Sorting drills ----
@@ -733,6 +732,6 @@ const RANKS: RankDrill[] = [
 ];
 
 export const REMOTE_SENSING_FINAL: StudyGuide = {
-  id: 'remote-sensing-final', sections: [PLOTS, WATER, LAND, HUMAN, DRONES, MIDTERM, PHOTOS], allLabel: 'All topics',
+  id: 'remote-sensing-final', sections: [PLOTS, WATER, LAND, HUMAN, DRONES, MIDTERM], allLabel: 'All topics',
   cards: CARDS, sorts: SORTS, ranks: RANKS,
 };

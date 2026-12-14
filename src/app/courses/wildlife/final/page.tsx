@@ -14,8 +14,7 @@ export default function WildlifeFinalPage() {
         <h1>Final test review</h1>
         <p className="muted" style={{ margin: 0 }}>
           Every point on the final review: forest raptors, nests, owls and woodpeckers, songbirds and game birds, species at
-          risk and invasives, deer, moose, fur bearers and tracking. Photo ID has the lecture pictures to name. For more photo
-          practice, use the <Link href="/quizzes/raptors">forest raptor</Link>,{' '}
+          risk and invasives, deer, moose, fur bearers and tracking. For photo practice, use the <Link href="/quizzes/raptors">forest raptor</Link>,{' '}
           <Link href="/quizzes/waterbirds">water bird</Link> and <Link href="/quizzes/herps">reptile &amp; amphibian</Link>{' '}
           quizzes; for the laws, AOCs and lakes, see the <Link href="/courses/wildlife">midterm review</Link>.
         </p>

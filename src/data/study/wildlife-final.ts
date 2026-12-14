@@ -7,7 +7,6 @@
 import { FOREST_HEALTH_FINAL } from './forest-health-final';
 import { mc, multi, order, tf, typed, type RankDrill, type SortDrill, type StudyCard, type StudyGuide, withoutTests } from './types';
 import { WILDLIFE } from './wildlife';
-import { raptorCards, wildlifePhotos } from './wildlife-photos';
 
 const RAPTOR = 'Forest raptors';
 const NESTS = 'Nests';
@@ -15,7 +14,6 @@ const OWLS = 'Owls & woodpeckers';
 const BIRDS = 'Songbirds & game birds';
 const SAR = 'Species at risk & invasives';
 const MAMMALS = 'Deer, moose & fur bearers';
-const PHOTOS = 'Photo ID';
 
 const SAR_NOTE = 'This is the status given on the lecture slides. Species at risk lists get updated, so go with the slides for the test.';
 
@@ -706,9 +704,6 @@ const CARDS: StudyCard[] = [
     ],
   },
 
-  // ---- Photo ID ----
-  ...raptorCards(PHOTOS),
-  ...wildlifePhotos(PHOTOS),
 ];
 
 const SORTS: SortDrill[] = [
@@ -771,6 +766,6 @@ const RANKS: RankDrill[] = [
 ];
 
 export const WILDLIFE_FINAL: StudyGuide = {
-  id: 'wildlife-final', sections: [RAPTOR, NESTS, OWLS, BIRDS, SAR, MAMMALS, PHOTOS], allLabel: 'All topics',
+  id: 'wildlife-final', sections: [RAPTOR, NESTS, OWLS, BIRDS, SAR, MAMMALS], allLabel: 'All topics',
   cards: CARDS, sorts: SORTS, ranks: RANKS,
 };

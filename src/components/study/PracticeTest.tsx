@@ -209,8 +209,8 @@ function Question({ asked, onDone }: { asked: Asked; onDone: (correct: boolean) 
 }
 
 /** A practice test drawn from the flashcards' questions, mixing question types, with the reason after each. */
-export function PracticeTest({ guideId, cards, sections, allLabel }: {
-  guideId: string; cards: StudyCard[]; sections: string[]; allLabel: string;
+export function PracticeTest({ guideId, cards, sections, allLabel, blurb }: {
+  guideId: string; cards: StudyCard[]; sections: string[]; allLabel: string; blurb?: string;
 }) {
   const [section, setSection] = useState('all');
   // Built on click so the server and browser render the same (unshuffled) page.
@@ -233,8 +233,7 @@ export function PracticeTest({ guideId, cards, sections, allLabel }: {
         <div>
           <h3 style={{ margin: 0 }}>Practice test</h3>
           <p className="muted small" style={{ margin: 0 }}>
-            Multiple choice, true/false, select-all, typed answers and put-in-order questions. Every flashcard has questions, and
-            a test asks about different cards across all the topics you pick.
+            {blurb ?? 'Multiple choice, true/false, select-all, typed answers and put-in-order questions. Every flashcard has questions, and a test asks about different cards across all the topics you pick.'}
           </p>
         </div>
         <div className="segmented">

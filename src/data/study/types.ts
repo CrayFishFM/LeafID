@@ -80,6 +80,8 @@ export interface StudyGuide {
   sections: string[];
   /** "All weeks", "All topics"… */
   allLabel: string;
+  /** Describes the practice test, when it doesn't use the usual mix of question types. */
+  testBlurb?: string;
   /** Flashcards, each with its practice test questions. */
   cards: StudyCard[];
   sorts: SortDrill[];

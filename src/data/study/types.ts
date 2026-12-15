@@ -8,6 +8,8 @@ export interface StudyCard {
   n?: number;
   /** Which section (week or topic) the card belongs to; one of the guide's `sections`. */
   section: string;
+  /** Other sections that include this card too. */
+  alsoIn?: string[];
   q: string;
   a: string[];
   /** Shown as "Check this": filled in from other notes or not spelled out in the lecture. */
@@ -21,6 +23,9 @@ export interface StudyCard {
   /** Practice test questions on this card. Cards without any (opinion cards, photo-only topics) stay flashcards only. */
   test?: TestQuestion[];
 }
+
+/** Whether a card shows up under a section filter ('all' for every card). */
+export const inSection = (c: StudyCard, section: string) => section === 'all' || c.section === section || !!c.alsoIn?.includes(section);
 
 /**
  * A practice test question:

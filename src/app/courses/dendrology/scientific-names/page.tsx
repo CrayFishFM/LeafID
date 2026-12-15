@@ -13,8 +13,8 @@ export default function ScientificNamesPage() {
         <p className="eyebrow"><Link href="/courses">Courses</Link> · Dendrology</p>
         <h1>Scientific names</h1>
         <p className="muted" style={{ margin: 0 }}>
-          The principal tree species of Ontario, with their tree codes and what each name means. Pick one group at a time, or
-          test yourself on the whole list.
+          The principal tree species of Ontario, with their tree codes and what each name means. Pick one group at a
+          time, just the trees on the leaf, conifer and bark ID quizzes, or the whole list.
         </p>
         <CheckNotice guide={guide} />
       </div>

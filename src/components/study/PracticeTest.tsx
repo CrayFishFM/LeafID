@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import type { StudyCard, TestQuestion } from '@/data/study/types';
+import { inSection, type StudyCard, type TestQuestion } from '@/data/study/types';
 import { editDistance, typoAllowance } from '@/lib/fuzzy';
 import { saveTest } from '@/lib/study-storage';
 import { shuffle } from '@/lib/random';
@@ -218,11 +218,11 @@ export function PracticeTest({ guideId, cards, sections, allLabel, blurb }: {
   const [pos, setPos] = useState(0);
   const [results, setResults] = useState<boolean[]>([]);
 
-  const inSection = cards.filter((c) => section === 'all' || c.section === section);
-  const total = inSection.reduce((n, c) => n + (c.test?.length ?? 0), 0);
+  const chosen = cards.filter((c) => inSection(c, section));
+  const total = chosen.reduce((n, c) => n + (c.test?.length ?? 0), 0);
 
   function start(length: number) {
-    setTest(build(inSection, length));
+    setTest(build(chosen, length));
     setPos(0);
     setResults([]);
   }

@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element -- static study diagrams are pre-sized */
 
 import { useEffect, useMemo, useState } from 'react';
-import type { StudyCard } from '@/data/study/types';
+import { inSection, type StudyCard } from '@/data/study/types';
 import { loadKnown, saveKnown } from '@/lib/study-storage';
 import { shuffle } from '@/lib/random';
 
@@ -38,7 +38,7 @@ export function Flashcards({ guideId, cards, sections, allLabel }: { guideId: st
   }, [guideId]);
 
   const deck = useMemo(
-    () => order.filter((i) => (week === 'all' || cards[i].section === week) && (!onlyLearning || !known.has(cards[i].q))),
+    () => order.filter((i) => inSection(cards[i], week) && (!onlyLearning || !known.has(cards[i].q))),
     // `known` is left out on purpose: marking a card shouldn't pull it out from under you mid-deck.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [order, week, onlyLearning, cards],
@@ -82,7 +82,7 @@ export function Flashcards({ guideId, cards, sections, allLabel }: { guideId: st
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  const inWeek = cards.map((c, i) => ({ c, i })).filter(({ c }) => week === 'all' || c.section === week);
+  const inWeek = cards.map((c, i) => ({ c, i })).filter(({ c }) => inSection(c, week));
   const knownCount = inWeek.filter(({ c }) => known.has(c.q)).length;
 
   return (

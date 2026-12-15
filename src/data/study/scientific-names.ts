@@ -1,11 +1,15 @@
 /**
- * Scientific names for the course's "Principal Tree Species of Ontario" list. Cards and practice
- * test questions are generated from the rows below; wrong choices come from the same genus first.
+ * Scientific names for the course's "Principal Tree Species of Ontario" list, plus the few plants
+ * that are only on the ID quizzes. Each row below makes a flashcard and a typed test question.
  */
 
-import { mc, typed, type SortDrill, type StudyCard, type StudyGuide } from './types';
+import { SPECIES_SEED } from '../species';
+import { BARK } from '../topics/bark';
+import { CONIFERS } from '../topics/conifers';
+import { typed, type SortDrill, type StudyCard, type StudyGuide } from './types';
 
 interface Name {
+  /** Ontario tree code; empty for plants that aren't on the list. */
   code: string;
   common: string;
   scientific: string;
@@ -20,6 +24,7 @@ const t = (code: string, common: string, scientific: string, hint: string, more:
   ({ code, common, scientific, hint, ...more });
 
 const GENERA = 'Genus only (spp.)';
+const ID_QUIZZES = 'Leaf, conifer & bark ID trees';
 
 const NAMES: Record<string, Name[]> = {
   Maples: [
@@ -36,7 +41,7 @@ const NAMES: Record<string, Name[]> = {
   Oaks: [
     t('Obl', 'Black oak', 'Quercus velutina', 'velutina = velvety, for the hairy buds and young leaves.', {
       also: ['Quercus nigra'],
-      check: 'The course list says Quercus nigra, but that is water oak, a southern US tree. Black oak is Quercus velutina. Ask which one your instructor wants; the typed question accepts both.',
+      check: 'The course list says Quercus nigra, but that is water oak, a southern US tree. Black oak is Quercus velutina. Ask which one your instructor wants; the test accepts both.',
     }),
     t('Ob', 'Bur oak', 'Quercus macrocarpa', 'macro + carpa = large fruit, for the big acorns.'),
     t('Och', 'Chinquapin (yellow) oak', 'Quercus muehlenbergii', 'Named after the botanist Muhlenberg.'),
@@ -139,6 +144,13 @@ const NAMES: Record<string, Name[]> = {
     t('Tp', 'Tulip tree', 'Liriodendron tulipifera', 'tulipifera = tulip-bearing.'),
     t('Haz', 'American witch-hazel', 'Hamamelis virginiana', 'virginiana = of Virginia.'),
   ],
+  'Shrubs & ornamentals': [
+    t('', 'Elderberry', 'Sambucus canadensis', 'canadensis = of Canada.'),
+    t('', 'Staghorn sumac', 'Rhus typhina', 'typhina = like Typha, the cattail.'),
+    t('', 'Hobblebush', 'Viburnum lantanoides', 'A viburnum. lantanoides = like lantana.'),
+    t('', 'Beaked hazel', 'Corylus cornuta', 'cornuta = horned, for the beaked husk. Witch-hazel is Hamamelis.'),
+    t('', 'Mugo pine', 'Pinus mugo', 'Same as the common name.'),
+  ],
   [GENERA]: [
     t('AL', 'Alder', 'Alnus spp.', 'Alnus and alder both start with al. Elm is Ulmus.'),
     t('AX', 'Ash', 'Fraxinus spp.', 'The x in the code AX is also in Fraxinus.'),
@@ -163,29 +175,24 @@ const NAMES: Record<string, Name[]> = {
 const genus = (n: Name) => n.scientific.split(' ')[0];
 const ALL = Object.values(NAMES).flat();
 
-/** Three wrong answers: the next trees in the same genus, then the next ones in the section. */
-function wrongFor(n: Name, list: Name[]): Name[] {
-  const i = list.indexOf(n);
-  const rest = [...list.slice(i + 1), ...list.slice(0, i)];
-  return [...rest.filter((o) => genus(o) === genus(n)), ...rest.filter((o) => genus(o) !== genus(n))].slice(0, 3);
+/** Every tree on the Leaf, Conifer and Bark ID quizzes, matched by scientific name. */
+const ON_ID_QUIZZES = new Set([...SPECIES_SEED, ...CONIFERS.items, ...BARK.items].map((x) => x.scientific));
+
+for (const s of ON_ID_QUIZZES) {
+  if (!ALL.some((n) => n.scientific === s)) throw new Error(`"${s}" is on an ID quiz but has no scientific name card`);
 }
 
-function card(n: Name, section: string, list: Name[]): StudyCard {
+function card(n: Name, section: string): StudyCard {
   const isGenus = section === GENERA;
-  const label = isGenus ? `${n.common}, any or mixed (${n.code})` : `${n.common} (${n.code})`;
+  const label = isGenus ? `${n.common}, any or mixed (${n.code})` : n.code ? `${n.common} (${n.code})` : n.common;
   const q = `${label}: what is the ${isGenus ? 'genus' : 'scientific name'}?`;
   const accept = [n.scientific, ...(n.also ?? []), ...(isGenus ? [genus(n)] : [])];
   const near = ALL.map((o) => o.scientific).filter((s) => !accept.includes(s));
-  const wrong = wrongFor(n, list);
   // "spp." already ends in a full stop.
   const why = `${n.common} is ${n.scientific}${isGenus ? '' : '.'} ${n.hint}${n.check ? ` Check this: ${n.check}` : ''}`;
   return {
-    section, q, a: [n.scientific, n.hint], check: n.check,
-    test: [
-      mc(q, [n.scientific, ...wrong.map((o) => o.scientific)], 0, why),
-      typed(`Type the ${isGenus ? 'genus' : 'scientific name'}: ${label}`, accept, why, near),
-      mc(`Which tree is ${n.scientific}?`, [n.common, ...wrong.map((o) => o.common)], 0, why),
-    ],
+    section, alsoIn: ON_ID_QUIZZES.has(n.scientific) ? [ID_QUIZZES] : undefined, q, a: [n.scientific, n.hint], check: n.check,
+    test: [typed(q, accept, why, near)],
   };
 }
 
@@ -200,10 +207,10 @@ const genusSort = (id: string, title: string, bins: string[], codes: string[]): 
 
 export const SCIENTIFIC_NAMES: StudyGuide = {
   id: 'dendrology-scientific-names',
-  sections: Object.keys(NAMES),
+  sections: [ID_QUIZZES, ...Object.keys(NAMES)],
   allLabel: 'All trees',
-  testBlurb: 'Multiple choice both ways (common to scientific and back) and typed names. Small spelling slips are corrected and still count.',
-  cards: Object.entries(NAMES).flatMap(([section, list]) => list.map((n) => card(n, section, list))),
+  testBlurb: 'Type the scientific name of each tree. Small spelling slips are corrected and still count.',
+  cards: Object.entries(NAMES).flatMap(([section, list]) => list.map((n) => card(n, section))),
   sorts: [
     genusSort('conifer-genera', 'Conifer genera', ['Pinus', 'Picea', 'Larix', 'Abies', 'Tsuga', 'Thuja', 'Juniperus'],
       ['Pj', 'Pw', 'Sn', 'Sw', 'La', 'Le', 'Bf', 'He', 'Cw', 'Cr']),

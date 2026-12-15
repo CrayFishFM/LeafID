@@ -1,6 +1,6 @@
 /**
- * Scientific names for the course's "Principal Tree Species of Ontario" list, plus the few plants
- * that are only on the ID quizzes. Each row below makes a flashcard and a typed test question.
+ * Scientific names for the course's "Principal Tree Species of Ontario" list. Each row
+ * below makes a flashcard and a typed test question.
  */
 
 import { SPECIES_SEED } from '../species';
@@ -9,7 +9,6 @@ import { CONIFERS } from '../topics/conifers';
 import { typed, type SortDrill, type StudyCard, type StudyGuide } from './types';
 
 interface Name {
-  /** Ontario tree code; empty for plants that aren't on the list. */
   code: string;
   common: string;
   scientific: string;
@@ -144,13 +143,6 @@ const NAMES: Record<string, Name[]> = {
     t('Tp', 'Tulip tree', 'Liriodendron tulipifera', 'tulipifera = tulip-bearing.'),
     t('Haz', 'American witch-hazel', 'Hamamelis virginiana', 'virginiana = of Virginia.'),
   ],
-  'Shrubs & ornamentals': [
-    t('', 'Elderberry', 'Sambucus canadensis', 'canadensis = of Canada.'),
-    t('', 'Staghorn sumac', 'Rhus typhina', 'typhina = like Typha, the cattail.'),
-    t('', 'Hobblebush', 'Viburnum lantanoides', 'A viburnum. lantanoides = like lantana.'),
-    t('', 'Beaked hazel', 'Corylus cornuta', 'cornuta = horned, for the beaked husk. Witch-hazel is Hamamelis.'),
-    t('', 'Mugo pine', 'Pinus mugo', 'Same as the common name.'),
-  ],
   [GENERA]: [
     t('AL', 'Alder', 'Alnus spp.', 'Alnus and alder both start with al. Elm is Ulmus.'),
     t('AX', 'Ash', 'Fraxinus spp.', 'The x in the code AX is also in Fraxinus.'),
@@ -175,16 +167,12 @@ const NAMES: Record<string, Name[]> = {
 const genus = (n: Name) => n.scientific.split(' ')[0];
 const ALL = Object.values(NAMES).flat();
 
-/** Every tree on the Leaf, Conifer and Bark ID quizzes, matched by scientific name. */
+/** Trees on the Leaf, Conifer and Bark ID quizzes, matched by scientific name. Ones not on the course list have no card. */
 const ON_ID_QUIZZES = new Set([...SPECIES_SEED, ...CONIFERS.items, ...BARK.items].map((x) => x.scientific));
-
-for (const s of ON_ID_QUIZZES) {
-  if (!ALL.some((n) => n.scientific === s)) throw new Error(`"${s}" is on an ID quiz but has no scientific name card`);
-}
 
 function card(n: Name, section: string): StudyCard {
   const isGenus = section === GENERA;
-  const label = isGenus ? `${n.common}, any or mixed (${n.code})` : n.code ? `${n.common} (${n.code})` : n.common;
+  const label = isGenus ? `${n.common}, any or mixed (${n.code})` : `${n.common} (${n.code})`;
   const q = `${label}: what is the ${isGenus ? 'genus' : 'scientific name'}?`;
   const accept = [n.scientific, ...(n.also ?? []), ...(isGenus ? [genus(n)] : [])];
   const near = ALL.map((o) => o.scientific).filter((s) => !accept.includes(s));
